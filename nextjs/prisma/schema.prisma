@@ -1,0 +1,38 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  // Для Prisma 7+ также добавьте:
+  directUrl = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  yandexId      String   @unique
+  email         String?
+  displayName   String?
+  avatarUrl     String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  workflows     Workflow[]
+}
+
+model Workflow {
+  id          String   @id @default(cuid())
+  name        String
+  liked       Boolean  @default(false)
+  showTour    Boolean  @default(true)
+  description String?
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  blocks      Json     @default("[]")
+  transform   Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+}

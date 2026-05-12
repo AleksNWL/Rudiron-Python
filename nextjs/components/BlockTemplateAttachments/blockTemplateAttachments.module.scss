@@ -1,0 +1,87 @@
+.BlockTemplateAttachments
+{
+  display: flex;
+  border-radius: 8px;
+  flex-direction: column;
+  outline-width: 1px;
+  outline-style: solid;
+  justify-content: flex-start;
+  align-items: flex-start;
+  background-color: #2d2e37;
+  color: white;
+  overflow: hidden;
+  width: 100%;
+  > div
+  {
+    width: 100%;
+    padding: 16px;
+    outline-width: 1px;
+    outline-style: solid;
+    justify-content: flex-start;
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    &:first-child
+    {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      > div
+      {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 6px;
+        > button
+        {
+          width: 28px;
+          height: 28px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border-radius: 0;
+          background-color: rgba(0,0,0,0);
+          cursor: pointer;
+          &:first-child
+          {
+            cursor: grab;
+          }
+          &:hover
+          {
+            > svg {
+              transform: scale(1.16);
+            }
+          }
+          > svg
+          {
+            width: 24px;
+            height: 24px;
+            transition: 300ms transform;
+          }
+        }
+      }
+    }
+  }
+  .Actions {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+    > button {
+      padding: 6px 12px;
+      background-color: #3a3a3a;
+      color: white;
+      border: 1px solid white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 150ms ease, transform 150ms ease;
+      &:hover {
+        background-color: #4a4a4a;
+        transform: translateY(-1px);
+      }
+    }
+  }
+}

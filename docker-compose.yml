@@ -1,0 +1,64 @@
+# If `docker compose build` fails with "parent snapshot ... does not exist" (BuildKit / Docker Desktop):
+#   docker builder prune -f
+#   PowerShell: $env:DOCKER_BUILDKIT='0'; docker compose build
+#   cmd.exe: set DOCKER_BUILDKIT=0&& docker compose build
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: rudiron
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: ./nextjs
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/rudiron
+      - NEXTAUTH_URL=http://localhost:3000
+      - NEXTAUTH_SECRET=secret
+      - NEXT_PUBLIC_YANDEX_CLIENT_ID=c18f082a1eaa4800a40d5224d6f7cd70
+      - YANDEX_CLIENT_SECRET=1732935b0e314e3a9546abfa7650d80e
+      - NEXT_PUBLIC_YANDEX_REDIRECT_URI=http://localhost:3000/auth/callback
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - NODE_ENV=development
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./nextjs:/app
+      - /app/node_modules
+    command: sh -c "npx prisma db push && npm run dev"
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=Rudiron API
+      - APP_ENV=development
+      - DEBUG=true
+      - API_V1_PREFIX=/api
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/rudiron
+      - BACKEND_CORS_ORIGINS=http://localhost:3000
+      - YANDEX_CLIENT_ID=c18f082a1eaa4800a40d5224d6f7cd70
+      - YANDEX_CLIENT_SECRET=1732935b0e314e3a9546abfa7650d80e
+      - SYNC_SECRET=
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+
+volumes:
+  postgres_data:

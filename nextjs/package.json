@@ -1,0 +1,38 @@
+{
+  "name": "nextjs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "prisma:generate": "prisma generate",
+    "prisma:studio": "prisma studio",
+    "db:push": "prisma db push"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "crypto-js": "^4.2.0",
+    "driver.js": "^1.4.0",
+    "esptool-js": "^0.5.7",
+    "highlight.js": "^11.11.1",
+    "next": "^16.1.6",
+    "prisma": "^5.22.0",
+    "react": "19.2.3",
+    "react-dnd": "^16.0.1",
+    "react-dnd-html5-backend": "^16.0.1",
+    "react-dom": "19.2.3",
+    "react-hot-toast": "^2.6.0",
+    "sass": "^1.97.2",
+    "web-serial-polyfill": "^1.0.15"
+  },
+  "devDependencies": {
+    "@types/crypto-js": "^4.2.2",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.1",
+    "typescript": "^5.9.3"
+  }
+}

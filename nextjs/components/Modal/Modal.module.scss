@@ -1,0 +1,86 @@
+.modal__wrapper {
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.01);
+  backdrop-filter: blur(10px);
+}
+
+
+.modal {
+  max-height: 75%;
+  overflow-y: auto;
+  min-width: 450px;
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 25%;
+  z-index: 1002;
+  gap: 32px;
+  padding: 24px 32px;
+  border-radius: 20px;
+  background-color: #373842;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.01);
+  color: #fff;
+  text-align: center;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(53, 54, 59, 0.97);
+    backdrop-filter: blur(15px);
+  }
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #2d2e37;
+    border: 1px #313131 solid;
+    border-radius: 5px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #696969;
+    border-radius: 5px;
+    border: 1px #313131 solid;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #5b5b5b;
+  }
+}
+
+.code-modal {
+  width: 1000px;
+}
+
+.modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 24px;
+  cursor: pointer;
+  z-index: 1001;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.modal__content {
+  width: 100%;
+  form {
+    width: 100%;
+  }
+}
